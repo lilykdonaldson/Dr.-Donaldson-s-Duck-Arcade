@@ -3,9 +3,11 @@ const fs=require('node:fs/promises'),path=require('node:path'),crypto=require('n
 const {execFile}=require('node:child_process'),{promisify}=require('node:util');
 const exec=promisify(execFile);
 const configPath=process.env.ARCADE_DEVICE_CONFIG||'/etc/duck-arcade/device.json';
+const {validateMaps}=require('../control-maps.cjs');
 async function validate(root){
  const games=JSON.parse(await fs.readFile(path.join(root,'games.json'),'utf8'));
  if(!Array.isArray(games)||!games.length)throw Error('Release has no games');
+ if(games.some(game=>game.buttonMap))validateMaps(JSON.parse(await fs.readFile(path.join(root,'button-maps.json'),'utf8')),games);
  for(const file of ['index.html','app.js','arcade-input.js','style.css','kiosk.css','assets/pixel.ttf','assets/jquery-1.12.1.min.js'])await fs.access(path.join(root,file));
  for(const file of ['app.js','arcade-input.js'])await exec(process.execPath,['--check',path.join(root,file)]);
  const ids=new Set();

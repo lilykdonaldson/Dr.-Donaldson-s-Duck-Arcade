@@ -2,8 +2,8 @@
  const viewport=document.getElementById('viewport'),home=document.getElementById('home'),loading=document.getElementById('loading');
  const hold=document.getElementById('hold'),bar=hold.querySelector('progress');
  const arrows=new Set();let frame,built,holdStart=null,tick=null;
- let running=false;
- function clearHold(){arrows.clear();holdStart=null;clearInterval(tick);tick=null;hold.hidden=true;bar.value=0;}
+ let running=false,homePressed=false;
+ function clearHold(){arrows.clear();homePressed=false;holdStart=null;clearInterval(tick);tick=null;hold.hidden=true;bar.value=0;}
  function stop(){running=false;clearHold();if(frame){frame.remove();frame=null;}home.hidden=false;document.getElementById('play').focus();
   if(parent!==window)parent.postMessage({type:'duck-arcade-home'},location.origin);
  }
@@ -17,10 +17,11 @@
   });
  }
  window.addEventListener('arcade-key',event=>{
-  if(!running)return;const {key,down}=event.detail;if(down)arrows.add(key);else arrows.delete(key);
-  if(arrows.size===4&&holdStart===null){holdStart=performance.now();hold.hidden=false;
+  if(!running)return;const {key,down}=event.detail;if(key==='Home')homePressed=down;else if(down)arrows.add(key);else arrows.delete(key);
+  const returning=homePressed;
+  if(returning&&holdStart===null){holdStart=performance.now();hold.hidden=false;
    tick=setInterval(()=>{bar.value=performance.now()-holdStart;if(bar.value>=3000)stop();},25);
-  }else if(arrows.size<4){holdStart=null;clearInterval(tick);tick=null;hold.hidden=true;bar.value=0;}
+  }else if(!returning){holdStart=null;clearInterval(tick);tick=null;hold.hidden=true;bar.value=0;}
  });
  window.addEventListener('arcade-clear-keys',clearHold);
  window.addEventListener('message',event=>{

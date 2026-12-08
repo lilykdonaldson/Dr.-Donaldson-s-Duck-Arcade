@@ -7,12 +7,12 @@
  }
  for(const type of ['keydown','keyup'])window.addEventListener(type,event=>{
   // Cancel browser scrolling, but let the game receive the same key event.
-  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(event.code))event.preventDefault();
-  if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(event.key))return;
+  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','Home','F10'].includes(event.code))event.preventDefault();
+  if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Home'].includes(event.key))return;
   send({key:event.key,down:type==='keydown'});
  },true);
  window.addEventListener('keydown',event=>{
-  if(event.ctrlKey&&event.altKey&&event.code==='KeyM'&&!event.repeat){event.preventDefault();send({maintenance:true});}
+  if((event.code==='F10'||(event.ctrlKey&&event.code==='KeyM'))&&!event.repeat){event.preventDefault();send({maintenance:true});}
  },true);
  window.addEventListener('blur',()=>{
   if(root===window)window.dispatchEvent(new Event('arcade-clear-keys'));

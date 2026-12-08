@@ -30,6 +30,11 @@ test('Full kiosk navigates and plays all three games without external requests',
    }
    await page.keyboard.press('Space');
    const canvas=page.frameLocator('iframe').locator('canvas');await canvas.waitFor({state:'visible'});
+   const bounds=await page.locator('.game-viewport').boundingBox();
+   assert.ok(Math.abs(bounds.y)<1&&Math.abs(bounds.height-900)<1,'Game play area fills the screen from top to bottom');
+   assert.ok(Math.abs(bounds.x+bounds.width/2-640)<1,'Game stays horizontally centered');
+   assert.equal(await page.locator('header').isVisible(),false);
+   assert.equal(await page.locator('footer').isVisible(),false);
    const game=page.frames().find(f=>f!==page.mainFrame());
    if(index<2){
     await game.waitForFunction(()=>window.p5Inst?.allSprites?.length>0);
@@ -52,15 +57,27 @@ test('Full kiosk navigates and plays all three games without external requests',
    await page.evaluate(()=>{document.body.style.minHeight='';});
    await game.evaluate(()=>{document.body.style.height='';});
    await page.waitForTimeout(250);await page.screenshot({path:`test-results/kiosk-game-${index+1}.png`});
-   for(const key of ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'])await page.keyboard.down(key);
+   await page.keyboard.down('Home');
    await page.locator('#return-progress').waitFor({state:'visible'});
    await page.waitForTimeout(2300);assert.equal(await page.locator('iframe').count(),1,'Three second hold required');
    await page.locator('.card').first().waitFor({timeout:2500});
-   for(const key of ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'])await page.keyboard.up(key);
+   await page.keyboard.up('Home');
    assert.equal(await page.locator('iframe').count(),0,'Home unloads game');
+   assert.equal(await page.locator('header').isVisible(),true,'Menu header returns after gameplay');
   }
+  // A cabinet Home button must work from an isolated MakeCode game frame too.
+  await page.keyboard.press('Space');await page.locator('#play').waitFor();await page.keyboard.press('Space');
+  await page.frameLocator('iframe').locator('canvas').waitFor({state:'visible'});await page.frameLocator('iframe').locator('canvas').focus();
+  await page.keyboard.down('Home');await page.locator('#return-progress').waitFor({state:'visible'});
+  await page.waitForTimeout(500);await page.keyboard.up('Home');await page.waitForTimeout(100);
+  assert.equal(await page.locator('iframe').count(),1,'Releasing Home cancels return');
+  assert.equal(await page.locator('#return-progress').isVisible(),false);
+  await page.keyboard.down('Home');await page.waitForTimeout(2300);assert.equal(await page.locator('iframe').count(),1);
+  await page.locator('.card').first().waitFor({timeout:2000});await page.keyboard.up('Home');
   console.log('External requests:',external,'Runtime errors:',errors,'Console errors:',consoleErrors);
-  assert.deepEqual(external,[]);assert.deepEqual(errors,[]);assert.deepEqual(consoleErrors,[]);
+  assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
+  // New Chromium versions report legacy Game Lab unload listeners as policy diagnostics.
+  assert.deepEqual(consoleErrors.filter(message=>message!=='Permissions policy violation: unload is not allowed in this document.'),[]);
   await page.setViewportSize({width:600,height:850});await page.screenshot({path:'test-results/kiosk-narrow.png'});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'No horizontal overflow');
  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));await new Promise(resolve=>gameServer.close(resolve));}

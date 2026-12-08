@@ -32,6 +32,7 @@ install -d -m 0755 -o duckupdate -g duckweb /opt/duck-arcade /opt/duck-arcade/re
 install -d -m 0755 /var/lib/duck-arcade
 install -d -m 2750 -o duckupdate -g duckmaint /var/lib/duck-arcade/update-state
 install -m 0644 "$SOURCE_DIR/server.cjs" /usr/local/lib/duck-arcade/server.cjs
+install -m 0644 "$SOURCE_DIR/control-maps.cjs" /usr/local/lib/duck-arcade/control-maps.cjs
 install -m 0644 "$SOURCE_DIR/maintenance/"* /usr/local/lib/duck-arcade/maintenance/
 install -m 0644 "$SOURCE_DIR/scripts/set-admin-password.cjs" /usr/local/lib/duck-arcade/scripts/
 install -m 0644 "$SOURCE_DIR/pi/update.cjs" /usr/local/lib/duck-arcade/pi/
@@ -194,5 +195,6 @@ systemctl unmask greetd.service
 systemctl enable greetd.service
 systemctl enable duck-arcade-boot-recovery.service
 systemctl set-default graphical.target
+bash "$SOURCE_DIR/pi/install-controls.sh"
 echo 'Installed. Keep your Linux administrator credentials. Reboot when ready to enter the kiosk.'
 echo 'Maintenance: Ctrl+Alt+M, then the password you just set.'

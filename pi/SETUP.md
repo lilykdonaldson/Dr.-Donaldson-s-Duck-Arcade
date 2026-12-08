@@ -31,7 +31,7 @@ This protects ordinary classroom keyboard use. Physical access to the SD card, b
 
 ## Maintenance
 
-Connect an administrator keyboard and press **Ctrl+Alt+M** in any menu or game, then enter the maintenance password. The game stops before the maintenance screen opens. The panel includes:
+Connect an administrator keyboard and press **Ctrl+M** (Ctrl+Alt+M also works) in any menu or game, then enter the maintenance password. The game stops before the maintenance screen opens. The physical shortcuts are documented in [Controls](CONTROLS.md); either the existing password or the physical authorization sequence can unlock the panel. The panel includes:
 
 - Current version, uptime, active network, IP addresses, and GitHub DNS/TCP reachability.
 - Wi-Fi enable, scan, and connection for open and WPA/WPA2 personal networks.
@@ -69,7 +69,7 @@ App/game updates do not replace the privileged helper, maintenance service, stat
 
 ## Local recovery without SSH
 
-**Normal repairs:** connect a USB keyboard, press Ctrl+Alt+M, enter the maintenance password, and choose **Open administrator login**. Confirm. The kiosk closes and the monitor shows a standard Linux login. Enter the administrator username and password created in Raspberry Pi Imager, not the maintenance password. No account is logged in automatically.
+**Normal repairs:** connect a USB keyboard, press Ctrl+M, enter the maintenance password, and choose **Open administrator login**. Confirm. The kiosk closes and the monitor shows a standard Linux login. Enter the administrator username and password created in Raspberry Pi Imager, not the maintenance password. No account is logged in automatically.
 
 Use `sudo nmtui` for network configuration and the diagnostic commands below for repairs. When finished, type `exit` to sign out; the console closes and the locked kiosk returns automatically. An unused login prompt returns to the kiosk after 120 seconds. Do not leave an authenticated terminal unattended. To abandon recovery before signing in, wait for that timeout or reboot normally.
 
@@ -82,6 +82,10 @@ Use `sudo nmtui` for network configuration and the diagnostic commands below for
 5. Sign in with the Linux administrator account, make repairs, and type `exit` to return to the kiosk.
 
 This fallback does not depend on the web app, Wi-Fi, SSH, or the maintenance password, but still requires the Linux administrator password. Losing both passwords requires restoring administrator access or reimaging the SD card; there is no built-in password bypass.
+
+## USB buttons and joysticks
+
+See [Map the USB arcade controls](CONTROLS.md) for installation and the guided button-to-key learning tool. Mapping works offline after installation and supports a dedicated Home button held for three seconds.
 
 ## Architecture and recovery commands
 
@@ -118,12 +122,12 @@ If you use SSH, stop the screen with `sudo systemctl stop greetd` and resume wit
 
 Automated Windows tests cover UI authentication, expiry, recovery/shutdown confirmation, game-origin separation, maintenance-key forwarding, gameplay, and release validation. Python tests exercise helper routing and password handling without real device actions. Shell scripts have syntax checks. Linux boot, local console handoff/logout, SD-card recovery, NetworkManager, power actions, effective Chromium policies, and Git release activation still need testing on the Pi.
 
-1. Cold boot offline. Play all three games and test the four-arrow home shortcut and audio.
+1. Cold boot offline. Play all three games and test the two-side-button home shortcut and audio.
 2. Check Alt+F4 reopens Chromium; F11, Ctrl+L, Ctrl+O, F12, Ctrl+Shift+I, Ctrl+Alt+F2, and Ctrl+Alt+Delete must not expose a desktop, files, terminal, or another website. Verify effective policies during administrator setup.
 3. Open maintenance from each game. Check wrong passwords fail, inactivity locks, and returning to games clears the session.
 4. Scan and reconnect to real Wi-Fi; test Ethernet recovery and a disconnected boot.
 5. Install a valid update, reject an invalid game manifest, and restore the previous release. Ensure an active game is not interrupted.
-6. Confirm restart returns to the arcade and shutdown completes safely. Test the actual button encoder's simultaneous key reporting.
+6. Confirm restart returns to the arcade and shutdown completes safely. Test simultaneous controls across both encoder boards, the side-button return hold, maintenance entry, and the physical unlock sequence.
 7. With Wi-Fi disconnected, open administrator recovery, sign in locally, and type `exit` to confirm the kiosk returns. Then test the one-shot SD-card marker before relying on it for a broken web app.
 
 References: [Raspberry Pi installation](https://www.raspberrypi.com/documentation/computers/getting-started.html), [Cage](https://github.com/cage-kiosk/cage), [NetworkManager](https://networkmanager.pages.freedesktop.org/NetworkManager/NetworkManager/nmcli.html), [Chromium policies](https://chromeenterprise.google/policies/), [systemd](https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html).

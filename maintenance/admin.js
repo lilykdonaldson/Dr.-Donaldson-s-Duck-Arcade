@@ -1,8 +1,20 @@
 (() => {
  let token=null,idleTimer=null,pending=null,lastActivity=Date.now();
  const $=id=>document.getElementById(id);
+ window.addEventListener('keydown',event=>{if(event.code==='F10'||(event.ctrlKey&&event.code==='KeyM'))event.preventDefault();});
+ let hardwareMode=false;
+ async function unlock(result){token=result.token;$('password').value='';$('login').hidden=true;$('panel').hidden=false;activity();message('Maintenance unlocked.');await diagnostics();}
+ async function physicalLogin(){
+  if(token)return;
+  try{
+   const result=await api('hardware-session');hardwareMode=result.enabled;
+   $('physical-login').hidden=!hardwareMode;
+   if(result.token)await unlock(result);
+  }catch{}
+ }
+ setInterval(physicalLogin,500);physicalLogin();
  function message(text,error=false){$('message').textContent=text;$('message').classList.toggle('error',error);}
- function locked(){token=null;clearTimeout(idleTimer);$('panel').hidden=true;$('login').hidden=false;$('password').value='';$('wifi-password').value='';$('confirm-dialog').close();$('password').focus();}
+ function locked(){token=null;clearTimeout(idleTimer);$('panel').hidden=true;$('login').hidden=false;$('password').value='';$('wifi-password').value='';$('confirm-dialog').close();if(!hardwareMode)$('password').focus();}
  function activity(){lastActivity=Date.now();if(token){clearTimeout(idleTimer);idleTimer=setTimeout(()=>{logout();message('Maintenance locked after five minutes of inactivity.');},300000);}}
  async function api(route,data={}){
   const response=await fetch('/api/'+route,{method:'POST',headers:{'Content-Type':'application/json','X-Arcade-Request':'maintenance',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(data)});

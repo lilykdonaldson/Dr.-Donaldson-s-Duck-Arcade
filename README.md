@@ -19,14 +19,14 @@ No npm installation or internet connection is required to play any of the includ
 - Information: arrows choose Exit or Play; Space selects. Play is selected initially.
 - X-Y Game Lab game: arrows move. Jumping Game Lab game: Space jumps.
 - MakeCode: arrows move the pizza. Space maps to A; the example assigns no special action to A.
-- Hold all four arrows continuously for three seconds to unload the game and return to the collection. Releasing any arrow cancels the countdown.
+- Hold B-side and R-side together for three seconds to return to the collection. Releasing either cancels. On a keyboard, hold Home. The four-arrow shortcut has been removed.
 - Mouse clicks also work. Enter is an alternative to Space in menus. Escape backs out of menu screens. The header returns to the opening screen.
 
 Games restart fresh each time they open. Game Lab canvases scale from 400 × 400; MakeCode's 160 × 120 screen keeps its 4:3 proportions inside a square frame.
 
 ## Raspberry Pi kiosk
 
-For the dedicated cabinet with password-protected maintenance, Wi-Fi controls, shutdown/restart, local administrator recovery, GitHub updates, and a restricted student session, follow [the fresh Pi installation guide](pi/SETUP.md). It targets Raspberry Pi OS Lite (64-bit) and supersedes the basic desktop launch instructions below. Maintenance opens with **Ctrl+Alt+M**, then your password. The installer asks for that password on the Pi; it is not stored in Git. SSH is optional: repairs can use a USB keyboard and the Pi's monitor, with a one-shot SD-card fallback if the web app cannot load.
+For the dedicated cabinet with password-protected maintenance, Wi-Fi controls, shutdown/restart, local administrator recovery, GitHub updates, and a restricted student session, follow [the fresh Pi installation guide](pi/SETUP.md). It targets Raspberry Pi OS Lite (64-bit) and supersedes the basic desktop launch instructions below. Maintenance opens with **Ctrl+M** (Ctrl+Alt+M also works), then your password. The installer asks for that password on the Pi; it is not stored in Git. SSH is optional: repairs can use a USB keyboard and the Pi's monitor, with a one-shot SD-card fallback if the web app cannot load.
 
 The following basic script is useful for a desktop preview but does not provide the dedicated cabinet's OS lockdown or management services.
 
@@ -47,6 +47,12 @@ bash "/home/YOUR_USER/duck-arcade/scripts/launch-kiosk.sh" &
 ```
 
 Preserve existing entries. Configure desktop auto-login and disable screen blanking in Raspberry Pi settings for a dedicated cabinet. See [Raspberry Pi's official kiosk guide](https://www.raspberrypi.com/tutorials/how-to-use-a-raspberry-pi-in-kiosk-mode/) for labwc setup. Older desktop environments may use another autostart location.
+
+## Cabinet control maps
+
+[Learn the two toggles and 18 named buttons](pi/CONTROLS.md) once on the Pi. Physical wiring is saved outside Git. `button-maps.json` defines reusable control-to-key maps, and each `games.json` entry selects one with `buttonMap`.
+
+All current games use `ArrowsAndSpace`: both toggles send arrows plus W/A/S/D; all 18 buttons send Space. Menu navigation always uses this map. Add another named map for games with different actions, without rewiring or relearning the cabinet. Reserved physical Home/maintenance combinations apply in every map; keyboard Home, Ctrl+M, and the maintenance password remain available.
 
 ## Add or edit games
 

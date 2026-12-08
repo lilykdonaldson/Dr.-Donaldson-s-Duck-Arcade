@@ -32,21 +32,22 @@ test('MakeCode cold-starts locally, accepts controls, and returns home after a c
   await page.keyboard.up('Space');
   await fs.mkdir('test-results',{recursive:true});
   await page.screenshot({path:'test-results/makecode-offline.png'});
-  // Three arrows do not trigger an exit, regardless of elapsed time.
-  for(const key of ['ArrowLeft','ArrowUp','ArrowDown'])await page.keyboard.down(key);
+  // Arrow combinations no longer trigger an exit.
+  for(const key of ['ArrowLeft','ArrowUp','ArrowDown','ArrowRight'])await page.keyboard.down(key);
   await page.waitForTimeout(3100);
   assert.equal(await page.locator('#home').isVisible(),false);
-  await page.keyboard.down('ArrowRight');
+  await page.keyboard.down('Home');
   await page.locator('#hold').waitFor({state:'visible'});
-  await page.waitForTimeout(1000);await page.keyboard.up('ArrowRight');
+  await page.waitForTimeout(1000);await page.keyboard.up('Home');
   await page.waitForTimeout(2200);
-  assert.equal(await page.locator('#home').isVisible(),false,'Releasing one arrow cancels the hold');
-  await page.keyboard.down('ArrowRight');
+  assert.equal(await page.locator('#home').isVisible(),false,'Releasing the side-button signal cancels the hold');
+  await page.keyboard.down('Home');
   await page.waitForTimeout(2300);
   assert.equal(await page.locator('#home').isVisible(),false,'Must wait the full three seconds');
   await page.locator('#home').waitFor({state:'visible',timeout:2000});
   assert.equal(await page.locator('iframe').count(),0,'Returning home unloads the game');
   for(const key of ['ArrowLeft','ArrowUp','ArrowDown','ArrowRight'])await page.keyboard.up(key);
+  await page.keyboard.up('Home');
   await page.keyboard.press('Space');
   await page.frameLocator('iframe').locator('canvas').waitFor({state:'visible'});
   assert.deepEqual(external,[],'A fresh browser must not request external assets');

@@ -57,13 +57,20 @@ test('Production game origin is isolated and private repository files are not se
   const frame=page.frames().find(f=>f.url().startsWith(gameOrigin));
   assert.equal(await frame.evaluate(()=>{try{return !!parent.document;}catch{return false;}}),false,'Student code cannot read kiosk DOM');
   await game.locator('canvas').focus();
-  for(const key of ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'])await page.keyboard.down(key);
+  await page.keyboard.down('Home');
   await page.locator('.card').first().waitFor({timeout:5000});
-  for(const key of ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'])await page.keyboard.up(key);
+  await page.keyboard.up('Home');
   await page.keyboard.press('Space');await page.locator('#play').waitFor();await page.keyboard.press('Space');await game.locator('canvas').waitFor({state:'visible'});await game.locator('canvas').focus();
   // Verify the maintenance chord is forwarded out of the isolated game frame.
   await page.route('http://127.0.0.1:8082/**',route=>route.fulfill({contentType:'text/html',body:'<h1>Maintenance login</h1>'}));
-  await page.keyboard.press('Control+Alt+m');await page.getByRole('heading',{name:'Maintenance login'}).waitFor();
+  for(const shortcut of ['Control+m','Control+Alt+m','F10']){
+   await page.keyboard.press(shortcut);await page.getByRole('heading',{name:'Maintenance login'}).waitFor();
+   if(shortcut!=='F10'){
+    await page.goto(url);await page.getByRole('button',{name:/PRESS SPACE/}).waitFor();
+    await page.keyboard.press('Space');await page.keyboard.press('Space');await page.locator('#play').waitFor();await page.keyboard.press('Space');
+    await game.locator('canvas').waitFor({state:'visible'});await game.locator('canvas').focus();
+   }
+  }
  }finally{if(browser)await browser.close();await close(main);await close(games);}
 });
 test('Maintenance panel login, network selection and power confirmation use authenticated APIs',{timeout:30000},async()=>{

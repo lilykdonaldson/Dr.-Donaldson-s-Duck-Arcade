@@ -7,7 +7,8 @@
     "platform": "Game Lab",
     "controls": "Arrow keys to move",
     "theme": "pond",
-    "src": "Games/Dr. D X-Y Example/My Project/index.html"
+    "src": "Games/Dr. D X-Y Example/My Project/index.html",
+    "buttonMap": "ArrowsAndSpace"
   },
   {
     "id": "duck-jump",
@@ -17,7 +18,8 @@
     "platform": "Game Lab",
     "controls": "Space to jump",
     "theme": "sunset",
-    "src": "Games/Dr. D Jumping Example/Remix_ My Project/index.html"
+    "src": "Games/Dr. D Jumping Example/Remix_ My Project/index.html",
+    "buttonMap": "ArrowsAndSpace"
   },
   {
     "id": "makecode-example",
@@ -28,6 +30,7 @@
     "controls": "Arrows to move · Space / Z for A · X for B",
     "theme": "meadow",
     "online": false,
-    "src": "Games/Chase the Pizza/index.html"
+    "src": "Games/Chase the Pizza/index.html",
+    "buttonMap": "ArrowsAndSpace"
   }
 ]

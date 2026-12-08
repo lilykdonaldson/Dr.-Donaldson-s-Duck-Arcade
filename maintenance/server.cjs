@@ -25,9 +25,10 @@ async function body(req){
  let text='';for await(const chunk of req){text+=chunk;if(text.length>8192)throw Error('Request too large');}
  return JSON.parse(text||'{}');
 }
-function createAdminServer({record,run=systemAction,now=Date.now,idleMs=300000,uiRoot=__dirname}={}){
+function createAdminServer({record,hardwareSecret=null,run=systemAction,now=Date.now,idleMs=300000,uiRoot=__dirname}={}){
  if(!record?.hash||!record?.salt)throw Error('Configure an administrator password first.');
- const sessions=new Map();let failures=0,lockedUntil=0;
+ const sessions=new Map();let failures=0,lockedUntil=0,hardwareUntil=0;
+ function issue(){if(sessions.size>=16)sessions.clear();const token=crypto.randomBytes(32).toString('hex');sessions.set(token,{last:now()});return {token,idleMs};}
  return http.createServer(async(req,res)=>{
   res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');
   res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'");
@@ -42,12 +43,23 @@ function createAdminServer({record,run=systemAction,now=Date.now,idleMs=300000,u
    const file=files[url.pathname];if(!file)return reply(404,{error:'Not found'});
    try{res.setHeader('Content-Type',file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':'text/html');res.end(await fs.readFile(path.join(uiRoot,file)));}catch{return reply(404,{error:'Not found'});}return;
   }
+  // Only the installed input service possesses this secret; game JavaScript cannot grant access.
+  if(url.pathname==='/api/hardware-grant'){
+   const supplied=Buffer.from(req.headers['x-arcade-hardware']||''),expected=Buffer.from(hardwareSecret||'');
+   if(req.method!=='POST'||!hardwareSecret||supplied.length!==expected.length||!crypto.timingSafeEqual(supplied,expected))return reply(403,{error:'Physical authorization required'});
+   hardwareUntil=now()+20000;return reply(200,{ok:true});
+  }
   // Games and websites cannot read or invoke device operations, even on loopback.
   if(req.headers.origin!==origin||req.headers['x-arcade-request']!=='maintenance')return reply(403,{error:'Invalid request origin'});
   if(req.method!=='POST')return reply(405,{error:'Use POST'});
   try{
    const input=await body(req);
    for(const [token,session] of sessions)if(now()-session.last>=idleMs)sessions.delete(token);
+   if(url.pathname==='/api/hardware-session'){
+    if(!hardwareSecret)return reply(200,{enabled:false});
+    if(hardwareUntil>now()){hardwareUntil=0;return reply(200,{enabled:true,...issue()});}
+    return reply(200,{enabled:true});
+   }
    if(url.pathname==='/api/login'){
     if(now()<lockedUntil)return reply(429,{error:'Too many attempts. Wait one minute before trying again.'});
     if(!await verify(input.password,record)){
@@ -75,7 +87,8 @@ function createAdminServer({record,run=systemAction,now=Date.now,idleMs=300000,u
 if(require.main===module){
  (async()=>{
   const record=JSON.parse(await fs.readFile(process.env.ARCADE_PASSWORD_FILE||'/etc/duck-arcade/admin.json','utf8'));
-  const server=createAdminServer({record});
+  let hardwareSecret=null;try{hardwareSecret=(await fs.readFile(process.env.ARCADE_HARDWARE_SECRET_FILE||'/etc/duck-arcade/hardware-secret','utf8')).trim();}catch(error){if(error.code!=='ENOENT')throw error;}
+  const server=createAdminServer({record,hardwareSecret});
   server.listen(Number(process.env.ARCADE_ADMIN_PORT)||8082,'127.0.0.1',()=>console.log('Maintenance: http://127.0.0.1:'+server.address().port+'/'));
  })().catch(error=>{console.error(error.message);process.exitCode=1;});
 }
