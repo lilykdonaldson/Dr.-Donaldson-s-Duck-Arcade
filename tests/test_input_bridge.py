@@ -17,6 +17,22 @@ def bindings():
     ]
 
 class ControllerMappingTests(unittest.TestCase):
+    def test_skylin_bonus_needs_all_eighteen_buttons_across_both_boards(self):
+        import json
+        data=json.loads((pathlib.Path(__file__).parents[1]/'button-maps.json').read_text())
+        profile=data['maps']['SkylinAllButtons'];chords=data['chords']['SkylinAllButtons']
+        blue=bridge.Mapper([{'type':'button','code':i,'control':name} for i,name in enumerate(bridge.BUTTONS[:9])],profile)
+        red=bridge.Mapper([{'type':'button','code':i,'control':name} for i,name in enumerate(bridge.BUTTONS[9:])],profile)
+        shortcut=bridge.CabinetShortcuts()
+        for mapper in [blue,red]:
+            for code in range(9):mapper.feed(1,code,1)
+        self.assertIn(103,shortcut.keys([blue,red],0,chords))
+        for mapper in [blue,red]:
+            for code in range(9):
+                mapper.feed(1,code,0)
+                self.assertNotIn(103,shortcut.keys([blue,red],0,chords),'Every button must be held')
+                mapper.feed(1,code,1)
+        self.assertNotIn(103,shortcut.keys([blue,red],0,[]),'The bonus does not affect other game maps')
     def named_mappers(self):
         return [bridge.Mapper([{'type':'button','code':index,'control':name} for index,name in enumerate(names)])
                 for names in [['B-side','B-toggle.up','B0','B-toggle.left','B-front'],

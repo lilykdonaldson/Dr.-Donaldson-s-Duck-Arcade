@@ -29,7 +29,14 @@ def read_profile():
     if not isinstance(profile, dict) or any(name not in CONTROLS or not isinstance(outputs, list) or
             any(key not in KEYS for key in outputs) for name, outputs in profile.items()):
         raise ValueError('Invalid button map from launcher')
-    return profile
+    chords = data.get('chords', [])
+    if not isinstance(chords, list) or any(not isinstance(chord, dict) or
+            not isinstance(chord.get('controls'), list) or len(chord['controls']) < 2 or
+            any(name not in CONTROLS for name in chord['controls']) or
+            not isinstance(chord.get('keys'), list) or not chord['keys'] or
+            any(key not in KEYS for key in chord['keys']) for chord in chords):
+        raise ValueError('Invalid button chords from launcher')
+    return profile, chords
 
 # Linux input ABI: only ordinary game keys are exposed, never admin modifiers.
 KEYS = dict(zip('1234567890', range(2, 12)))
@@ -132,11 +139,14 @@ class CabinetShortcuts:
     def reset(self):
         self.__init__()
 
-    def keys(self, mappers, now):
+    def keys(self, mappers, now, chords=()):
         controls = set().union(*(mapper.controls for mapper in mappers))
         returning = {'B-side', 'R-side'} <= controls
         maintenance = {'B-toggle.up', 'B0', 'R0'} <= controls
         blocked, extra = set(), set()
+        for chord in chords:
+            if set(chord['controls']) <= controls:
+                extra.update(KEYS[key] for key in chord['keys'])
         unlock_toggles = {'B-toggle.left', 'R-toggle.right'} <= controls
         fronts = {'B-front', 'R-front'} <= controls
         any_front = bool({'B-front', 'R-front'} & controls)
@@ -206,18 +216,20 @@ def run(config):
     sent = set()
     paused = False
     shortcuts = CabinetShortcuts()
+    profile_chords = []
     def output(keyboard):
         nonlocal sent
         if paused:
             shortcuts.reset()
-        desired = set() if paused else shortcuts.keys([state['mapper'] for state in connected.values()], time.monotonic())
+        desired = set() if paused else shortcuts.keys([state['mapper'] for state in connected.values()], time.monotonic(), profile_chords)
         if shortcuts.unlock_pending:
             shortcuts.unlock_pending = False
             if grant_maintenance():
                 desired.add(68)
         for key in sorted(sent - desired):
             keyboard.write(e.EV_KEY, key, 0)
-        for key in sorted(desired - sent):
+        # Deliver arrows before their WASD companions so maintenance can consume paired letters.
+        for key in sorted(desired - sent, key=lambda key: (key not in (103,108,105,106), key)):
             keyboard.write(e.EV_KEY, key, 1)
         if sent != desired:
             keyboard.syn()
@@ -233,11 +245,12 @@ def run(config):
                 if time.monotonic() - last_profile > 0.25:
                     last_profile = time.monotonic()
                     try:
-                        latest = read_profile()
+                        latest, latest_chords = read_profile()
                     except (OSError, ValueError, KeyError):
-                        latest = default_profile()
-                    if latest != profile:
+                        latest, latest_chords = default_profile(), []
+                    if latest != profile or latest_chords != profile_chords:
                         profile = latest
+                        profile_chords = latest_chords
                         for state in connected.values():
                             state['mapper'].change_profile(profile)
                         output(keyboard)

@@ -1,11 +1,13 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path');
 const {controls,buttons,validateMaps}=require('../control-maps.cjs');
 const {createStaticServer}=require('../server.cjs');
-test('ArrowsAndSpace covers every named input and every current game',async()=>{
+test('ArrowsAndSpace covers every named input and normal games; Skylin uses the bonus chord',async()=>{
  const data=JSON.parse(await fs.readFile('button-maps.json')),games=JSON.parse(await fs.readFile('games.json'));
  validateMaps(data,games);assert.equal(controls.length,26);assert.equal(buttons.length,18);
  assert.deepEqual(Object.keys(data.maps.ArrowsAndSpace).sort(),[...controls].sort());
- for(const game of games)assert.equal(game.buttonMap,'ArrowsAndSpace');
+ for(const game of games)assert.equal(game.buttonMap,game.id==='smiley-clicker'?'SkylinAllButtons':'ArrowsAndSpace');
+ const chord=data.chords.SkylinAllButtons[0];assert.deepEqual([...chord.controls].sort(),[...buttons].sort());assert.deepEqual(chord.keys,['UP']);
+ for(const toggle of ['B-toggle','R-toggle'])assert.deepEqual(data.maps.SkylinAllButtons[toggle+'.up'],[],'Toggle up cannot bypass the all-button bonus');
  for(const toggle of ['B-toggle','R-toggle'])for(const [direction,arrow,letter] of [['up','UP','W'],['down','DOWN','S'],['left','LEFT','A'],['right','RIGHT','D']])assert.deepEqual(data.maps.ArrowsAndSpace[`${toggle}.${direction}`],[arrow,letter]);
  for(const button of buttons)assert.deepEqual(data.maps.ArrowsAndSpace[button],['SPACE']);
  assert.throws(()=>validateMaps({version:1,maps:{ArrowsAndSpace:{BT1:['LEFTCTRL']}}}),/Invalid/);

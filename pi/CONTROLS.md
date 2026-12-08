@@ -32,7 +32,7 @@ Type `exit` to return to the arcade. Mapping starts automatically after reboot a
 
 ## ArrowsAndSpace
 
-All three current games select `"buttonMap": "ArrowsAndSpace"` in `games.json`.
+The original examples and five imported games select `"buttonMap": "ArrowsAndSpace"` in `games.json`.
 
 | Physical input | Keys sent together |
 | --- | --- |
@@ -40,11 +40,13 @@ All three current games select `"buttonMap": "ArrowsAndSpace"` in `games.json`.
 | Either toggle down | Down arrow + S |
 | Either toggle left | Left arrow + A |
 | Either toggle right | Right arrow + D |
-| Any of the 18 buttons | Space |
+| Any of the 18 buttons | Space + a left-mouse click at the center of the game canvas |
 
 Releasing one of several inputs mapped to the same key does not release that key until all those inputs are released. Unused axis noise is ignored. Reserved shortcut combinations override their normal game outputs while active.
 
 ## Global shortcuts and keyboard alternatives
+
+In maintenance, either toggle **down** advances focus like Tab, and **up** goes backward like Shift+Tab. Press a cabinet button to activate the focused button. Focus wraps around visible controls and stays within an open confirmation dialog. Keyboard Tab/Shift+Tab still work. Typing Wi-Fi names and passwords requires a keyboard.
 
 | Function | Physical controls | Keyboard alternative |
 | --- | --- | --- |
@@ -79,7 +81,7 @@ Add an entry under `maps` in root `button-maps.json`. Copy `ArrowsAndSpace` as a
 
 Set that game's `buttonMap` to `TwoPlayerActions`. Lists send simultaneous keys. Empty lists or omitted controls disable normal game output. Supported keys: A–Z, 0–9, UP/DOWN/LEFT/RIGHT, SPACE, ENTER, ESC, TAB, BACKSPACE and HOME. Administrator modifiers are not assignable. Reserved physical shortcuts work in every map. Games must implement their own actions and second-player support.
 
-Commit/push game and map changes together, then **Update from GitHub**. The launcher selects each game's map and restores `ArrowsAndSpace` in menus. A missing map rejects the update. No physical relearning is needed for new game maps. Without an active launcher heartbeat, the input service falls back to `ArrowsAndSpace`.
+Commit/push game and map changes together, then **Pull & install updates**. The launcher selects each game's map and restores `ArrowsAndSpace` in menus. A missing map rejects the update. No physical relearning is needed for new game maps. After the one-time full-updater bootstrap, maintenance installs input and maintenance changes too; see [Full project updates](UPDATES.md). Without an active launcher heartbeat, the input service falls back to `ArrowsAndSpace`.
 
 ## Wiring and diagnostics
 
@@ -93,3 +95,11 @@ sudo journalctl -u duck-arcade-input -b -n 40 --no-pager
 ```
 
 Automated tests cover maps, shared keys, shortcut timing/order/cancellation, protected authorization, password fallback and browser gameplay. Actual wiring, Linux uinput permissions, boot, unplug/reconnect and offline operation still need testing on the Pi.
+
+## Multi-button game combinations
+
+Smiley Clicker selects `SkylinAllButtons`: every button retains Space for ordinary clicks, the toggles have no normal game output, and an additional chord sends Up Arrow only while all 18 physical buttons are held. Up awards 10,000 points in Skylin’s game. Release at least one button and press it again while the others remain held to earn another bonus. Both side buttons held for three seconds still return home, so keep bonus presses shorter than three seconds.
+
+`button-maps.json` has an optional top-level `chords` object keyed by map name. Each entry is a list of `{ "controls": ["BT1", "RT1"], "keys": ["UP"] }` objects. Every listed physical control must be held; the output releases when any is released. Chord keys are additional to ordinary mappings. Chords operate across both boards and are selected automatically with their game. The physical wiring file does not change.
+
+The gameplay bridge supplies the mouse click alongside Space for mouse-based Game Lab exports. A press generates mouse-down, and release generates mouse-up/click; holding does not repeatedly click. The menu has no game canvas, so a cabinet press still selects once. Centered clicks cover the clicker games; games requiring a movable pointer need a separate control design.

@@ -32,5 +32,19 @@ test('Maintenance panel accepts physical approval and still displays keyboard pa
   await fetch(origin+'/api/hardware-grant',{method:'POST',headers:{'X-Arcade-Hardware':secret},body:'{}'});
   await page.locator('#panel').waitFor({state:'visible'});
   await page.getByText('Device: physical-test',{exact:false}).waitFor();
+  assert.equal(await page.locator('#refresh').evaluate(element=>element===document.activeElement),true);
+  await page.keyboard.press('ArrowDown');assert.equal(await page.locator('#restart').evaluate(element=>element===document.activeElement),true);
+  await page.keyboard.press('ArrowUp');assert.equal(await page.locator('#refresh').evaluate(element=>element===document.activeElement),true);
+  await page.keyboard.press('ArrowDown');await page.keyboard.press('Space');
+  await page.locator('#confirm-dialog').waitFor({state:'visible'});
+  assert.equal(await page.locator('#cancel').evaluate(element=>element===document.activeElement),true);
+  await page.keyboard.press('ArrowDown');assert.equal(await page.locator('#confirm').evaluate(element=>element===document.activeElement),true);
+  await page.keyboard.press('ArrowDown');assert.equal(await page.locator('#cancel').evaluate(element=>element===document.activeElement),true);
+  await page.keyboard.press('Space');assert.equal(await page.locator('#confirm-dialog').isVisible(),false);
+  await page.locator('#ssid').focus();
+  await page.keyboard.down('ArrowDown');await page.keyboard.press('s');await page.keyboard.up('ArrowDown');
+  assert.equal(await page.locator('#wifi-password').evaluate(element=>element===document.activeElement),true);
+  assert.equal(await page.locator('#wifi-password').inputValue(),'','Paired S must not be typed into a Wi-Fi password');
+  await page.keyboard.type('wasd');assert.equal(await page.locator('#wifi-password').inputValue(),'wasd','Ordinary keyboard typing remains available');
  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
 });

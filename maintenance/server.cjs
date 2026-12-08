@@ -25,7 +25,11 @@ async function body(req){
  let text='';for await(const chunk of req){text+=chunk;if(text.length>8192)throw Error('Request too large');}
  return JSON.parse(text||'{}');
 }
-function createAdminServer({record,hardwareSecret=null,run=systemAction,now=Date.now,idleMs=300000,uiRoot=__dirname}={}){
+async function updateStatus(){
+ try{return JSON.parse(await fs.readFile('/var/lib/duck-arcade/update-state/status.json','utf8'));}
+ catch{return {message:'No update has run yet.',running:false};}
+}
+function createAdminServer({record,hardwareSecret=null,run=systemAction,readUpdate=updateStatus,now=Date.now,idleMs=300000,uiRoot=__dirname}={}){
  if(!record?.hash||!record?.salt)throw Error('Configure an administrator password first.');
  const sessions=new Map();let failures=0,lockedUntil=0,hardwareUntil=0;
  function issue(){if(sessions.size>=16)sessions.clear();const token=crypto.randomBytes(32).toString('hex');sessions.set(token,{last:now()});return {token,idleMs};}
@@ -54,6 +58,12 @@ function createAdminServer({record,hardwareSecret=null,run=systemAction,now=Date
   if(req.method!=='POST')return reply(405,{error:'Use POST'});
   try{
    const input=await body(req);
+   // Progress remains readable after maintenance restarts and its old session expires.
+   // This endpoint has no device action or credentials, only a redacted update result.
+   if(url.pathname==='/api/update-status'){
+    const state=await readUpdate();
+    return reply(200,{message:String(state.message||''),running:state.running===true,time:state.time||null,version:state.version||null,success:state.success===true});
+   }
    for(const [token,session] of sessions)if(now()-session.last>=idleMs)sessions.delete(token);
    if(url.pathname==='/api/hardware-session'){
     if(!hardwareSecret)return reply(200,{enabled:false});

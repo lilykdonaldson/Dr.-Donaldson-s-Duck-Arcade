@@ -88,6 +88,99 @@
       "R0": [
         "SPACE"
       ]
+    },
+    "SkylinAllButtons": {
+      "B-toggle.up": [],
+      "B-toggle.down": [],
+      "B-toggle.left": [],
+      "B-toggle.right": [],
+      "R-toggle.up": [],
+      "R-toggle.down": [],
+      "R-toggle.left": [],
+      "R-toggle.right": [],
+      "B-side": [
+        "SPACE"
+      ],
+      "B-front": [
+        "SPACE"
+      ],
+      "BT1": [
+        "SPACE"
+      ],
+      "BT2": [
+        "SPACE"
+      ],
+      "BT3": [
+        "SPACE"
+      ],
+      "BB1": [
+        "SPACE"
+      ],
+      "BB2": [
+        "SPACE"
+      ],
+      "BB3": [
+        "SPACE"
+      ],
+      "B0": [
+        "SPACE"
+      ],
+      "R-side": [
+        "SPACE"
+      ],
+      "R-front": [
+        "SPACE"
+      ],
+      "RT1": [
+        "SPACE"
+      ],
+      "RT2": [
+        "SPACE"
+      ],
+      "RT3": [
+        "SPACE"
+      ],
+      "RB1": [
+        "SPACE"
+      ],
+      "RB2": [
+        "SPACE"
+      ],
+      "RB3": [
+        "SPACE"
+      ],
+      "R0": [
+        "SPACE"
+      ]
     }
+  },
+  "chords": {
+    "SkylinAllButtons": [
+      {
+        "controls": [
+          "B-side",
+          "B-front",
+          "BT1",
+          "BT2",
+          "BT3",
+          "BB1",
+          "BB2",
+          "BB3",
+          "B0",
+          "R-side",
+          "R-front",
+          "RT1",
+          "RT2",
+          "RT3",
+          "RB1",
+          "RB2",
+          "RB3",
+          "R0"
+        ],
+        "keys": [
+          "UP"
+        ]
+      }
+    ]
   }
 }

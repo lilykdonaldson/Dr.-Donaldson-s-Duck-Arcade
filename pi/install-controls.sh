@@ -4,8 +4,10 @@ set -euo pipefail
 [[ "$(id -u)" == 0 ]] || { echo 'Run with sudo bash pi/install-controls.sh' >&2; exit 1; }
 [[ "$(uname -s)" == Linux && -d /etc/duck-arcade ]] || { echo 'Install the Pi kiosk first.' >&2; exit 1; }
 SOURCE_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-apt-get update
-apt-get install -y python3-evdev
+if ! dpkg-query -W -f='${Status}' python3-evdev 2>/dev/null | grep -q 'install ok installed'; then
+  apt-get update
+  apt-get install -y python3-evdev
+fi
 id duckinput >/dev/null 2>&1 || useradd --system --user-group --no-create-home --shell /usr/sbin/nologin duckinput
 usermod -aG input duckinput
 install -d -m 0755 /usr/local/lib/duck-arcade/pi /etc/udev/rules.d /etc/modules-load.d
@@ -20,8 +22,10 @@ if [[ ! -e /etc/duck-arcade/hardware-secret ]]; then
 fi
 chown root:duckinput /etc/duck-arcade/hardware-secret
 chmod 0640 /etc/duck-arcade/hardware-secret
-systemctl try-restart duck-arcade-launcher.service duck-arcade-games.service
-systemctl try-restart duck-arcade-maintenance.service
+if [[ "${ARCADE_UPDATE_MODE:-0}" != 1 ]]; then
+  systemctl try-restart duck-arcade-launcher.service duck-arcade-games.service
+  systemctl try-restart duck-arcade-maintenance.service
+fi
 cat > /etc/udev/rules.d/80-duck-arcade-uinput.rules <<'EOF'
 SUBSYSTEM=="misc", KERNEL=="uinput", GROUP="duckinput", MODE="0660", OPTIONS+="static_node=uinput"
 EOF
@@ -53,4 +57,8 @@ EOF
 install -m 0755 "$SOURCE_DIR/pi/map-controls.sh" /usr/local/sbin/duck-arcade-map-controls
 systemctl daemon-reload
 systemctl enable duck-arcade-input.service
+bash "$SOURCE_DIR/pi/install-updater.sh"
+if [[ "${ARCADE_UPDATE_MODE:-0}" != 1 && -f /etc/duck-arcade/controls.json ]]; then
+  systemctl restart duck-arcade-input.service
+fi
 echo 'Input support installed. Run: sudo duck-arcade-map-controls'

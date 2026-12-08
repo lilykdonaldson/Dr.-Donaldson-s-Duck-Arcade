@@ -29,7 +29,7 @@ function createStaticServer(options={}){
     }
     const game=Date.now()<profileUntil?games.find(game=>game.id===activeGame):null;
     const profile=game?.buttonMap||'ArrowsAndSpace';
-    res.setHeader('Content-Type','application/json');res.end(JSON.stringify({profile,bindings:data.maps[profile]}));
+    res.setHeader('Content-Type','application/json');res.end(JSON.stringify({profile,bindings:data.maps[profile],chords:data.chords?.[profile]||[]}));
    }catch{res.writeHead(503).end('Button maps unavailable');}
    return;
   }

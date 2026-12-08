@@ -1,7 +1,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs/promises');
 const {chromium}=require('playwright');
 const {createStaticServer}=require('../server.cjs');
-test('Full kiosk navigates and plays all three games without external requests',{timeout:60000},async()=>{
+test('Full kiosk navigates the nine-game collection and plays the original examples offline',{timeout:60000},async()=>{
  const gameServer=createStaticServer({role:'games'});
  await new Promise(resolve=>gameServer.listen(0,'127.0.0.1',resolve));
  const gameOrigin='http://127.0.0.1:'+gameServer.address().port;
@@ -16,7 +16,7 @@ test('Full kiosk navigates and plays all three games without external requests',
   await page.getByRole('button',{name:/PRESS ANY BUTTON/}).waitFor();await page.evaluate(()=>document.fonts.ready);
   await fs.mkdir('test-results',{recursive:true});await page.screenshot({path:'test-results/kiosk-opening.png'});
   await page.keyboard.press('Space');await page.locator('.card').first().waitFor();
-  assert.equal(await page.locator('.card').count(),3);
+  assert.equal(await page.locator('.card').count(),9);
   await page.screenshot({path:'test-results/kiosk-menu.png'});
   for(let index=0;index<3;index++){
    if(index)await page.keyboard.press('ArrowRight');

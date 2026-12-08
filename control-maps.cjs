@@ -10,6 +10,10 @@ function validateMaps(data,games=[]){
    if(!controls.includes(control)||!Array.isArray(outputs)||outputs.some(key=>!keys.has(key)))throw Error(`Invalid button mapping: ${name}/${control}`);
   }
  }
+ for(const [name,chords] of Object.entries(data.chords||{})){
+  if(!Object.hasOwn(data.maps,name)||!Array.isArray(chords))throw Error('Invalid chord map');
+  for(const chord of chords)if(!Array.isArray(chord.controls)||chord.controls.length<2||new Set(chord.controls).size!==chord.controls.length||chord.controls.some(control=>!controls.includes(control))||!Array.isArray(chord.keys)||!chord.keys.length||chord.keys.some(key=>!keys.has(key)))throw Error('Invalid button chord');
+ }
  for(const game of games)if(!Object.hasOwn(data.maps,game.buttonMap||'ArrowsAndSpace'))throw Error(`Unknown button map for ${game.id}`);
  return data;
 }

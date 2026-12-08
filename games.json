@@ -32,5 +32,77 @@
     "online": false,
     "src": "Games/Chase the Pizza/index.html",
     "buttonMap": "ArrowsAndSpace"
+  },
+  {
+    "id": "67-clicker",
+    "name": "67 Clicker",
+    "author": "Wendell",
+    "description": "Press any button to grow your score and make 67 bounce.",
+    "controls": "Press any button to click · Hold both side buttons for 3 seconds to return home",
+    "platform": "Game Lab",
+    "theme": "sunset",
+    "src": "Games/67 Clicker/index.html",
+    "buttonMap": "ArrowsAndSpace",
+    "online": false
+  },
+  {
+    "id": "airplane-rescue",
+    "name": "Airplane Rescue",
+    "author": "Liam",
+    "description": "Keep the green plane flying, rescue people, and avoid the red plane. You start with three health points.",
+    "controls": "Press any button or move either toggle up to flap upward · Hold both side buttons for 3 seconds to return home",
+    "platform": "Game Lab",
+    "theme": "meadow",
+    "src": "Games/Airplane Rescue/index.html",
+    "buttonMap": "ArrowsAndSpace",
+    "online": false
+  },
+  {
+    "id": "gorilla-clicker",
+    "name": "Gorilla Clicker",
+    "author": "Paul",
+    "description": "Press buttons to build your click count and reveal the surprise after 30 clicks.",
+    "controls": "Press any button to click · Hold both side buttons for 3 seconds to return home",
+    "platform": "Game Lab",
+    "theme": "pond",
+    "src": "Games/Gorilla Clicker/index.html",
+    "buttonMap": "ArrowsAndSpace",
+    "online": false
+  },
+  {
+    "id": "one-bird-two-stones",
+    "name": "One Bird Two Stones",
+    "author": "Alina",
+    "description": "Move the bird to collect shrimp and build your score. Avoid the moving rock to protect your health.",
+    "controls": "Use either toggle to move the bird · Hold both side buttons for 3 seconds to return home",
+    "platform": "Game Lab",
+    "theme": "meadow",
+    "src": "Games/One Bird Two Stones/index.html",
+    "buttonMap": "ArrowsAndSpace",
+    "online": false
+  },
+  {
+    "id": "save-josiah",
+    "name": "Save Josiah",
+    "author": "Heaven",
+    "description": "Keep Josiah away from the moving rocks and protect his health.",
+    "controls": "Move either toggle up to send Josiah upward · Hold both side buttons for 3 seconds to return home",
+    "platform": "Game Lab",
+    "theme": "sunset",
+    "src": "Games/Save Josiah/index.html",
+    "buttonMap": "ArrowsAndSpace",
+    "online": false
+  },
+  {
+    "id": "smiley-clicker",
+    "name": "Smiley Clicker",
+    "author": "Skylin",
+    "description": "Build your score to unlock new faces and effects. Reach more than 100,000 points to win.",
+    "controls": "Press buttons to click; press all 18 together for a 10,000-point bonus · Hold both side buttons for 3 seconds to return home",
+    "platform": "Game Lab",
+    "theme": "pond",
+    "src": "Games/Smiley Clicker/index.html",
+    "buttonMap": "SkylinAllButtons",
+    "online": false
   }
 ]

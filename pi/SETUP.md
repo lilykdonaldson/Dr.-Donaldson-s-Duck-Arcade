@@ -35,7 +35,7 @@ Connect an administrator keyboard and press **Ctrl+M** (Ctrl+Alt+M also works) i
 
 - Current version, uptime, active network, IP addresses, and GitHub DNS/TCP reachability.
 - Wi-Fi enable, scan, and connection for open and WPA/WPA2 personal networks.
-- Update from GitHub and restore the previous installed release.
+- Pull and install project updates, or restore the previous app and installed components.
 - Restart and safe shutdown with confirmation.
 - Open administrator login: a local, authenticated Linux console for repairs without SSH.
 - Lock and return to the arcade, plus automatic locking after five minutes of inactivity.
@@ -46,26 +46,20 @@ The panel cannot power on a fully shut-down Pi. Wait for shutdown to complete be
 
 ## Updating app and games
 
-On your development computer: edit, test, commit, and push. On the Pi: unlock maintenance, choose **Update from GitHub**, refresh diagnostics to see the result, then lock and return to the arcade.
+On your development computer: edit, test, commit, and push. On the Pi: unlock maintenance and choose **Pull & install updates**. Progress appears automatically. Keep the Pi powered on and online during download/installation. The arcade restarts automatically when installation completes; maintenance may ask you to unlock again after its service restarts.
 
-The equivalent SSH action is:
+This updates the app, games, maps, input bridge, maintenance software, helpers and browser policies. New package requirements and installation migrations are handled by the versioned `pi/apply-update.sh` hook. Wi-Fi, administrator passwords and learned wiring are preserved. See [Full project updates](UPDATES.md) for the one-time upgrade of older cabinets and the installation-hook contract for future development.
+
+The updater downloads from the configured GitHub repository into a root-owned snapshot, rejects rewritten history and unsafe archive entries, validates the release, backs up installed components, runs the installation hook and checks the restarted services. Installation failures attempt to restore the previous files and release. Package installation and interrupted power cannot be fully undone; the SD-card recovery method below remains available. This updates project software, not a whole Raspberry Pi OS release upgrade.
+
+The equivalent optional terminal actions are:
 
 ```sh
 sudo systemctl start duck-arcade-update.service
-sudo journalctl -u duck-arcade-update.service -n 50 --no-pager
-```
-
-The updater fetches and fast-forwards a dedicated checkout, validates a complete release, then switches the active link. It refuses local changes and rewritten history. It does not run repository installation scripts or npm install. A failed validation leaves the current release available. The app refreshes on version changes between games, never in the middle of play.
-
-Use the panel's **Restore previous version**, or run:
-
-```sh
 sudo systemctl start duck-arcade-rollback.service
 ```
 
-Releases remain under `/opt/duck-arcade/releases/`. Automatic pruning is not implemented: monitor SD-card space and remove obsolete releases through administrator maintenance, preserving the `current` and `previous` targets. If power is lost during an update, check that both update units are inactive before using `rmdir /var/lib/duck-arcade/update-state/lock` to clear its stale lock.
-
-App/game updates do not replace the privileged helper, maintenance service, static server, browser policies, or OS. To update those trusted components, review and pull changes in `~/duck-arcade-setup`, rerun `sudo bash pi/install.sh`, and reboot. Apply OS package updates through the administrator account.
+Use **Restore previous version** in the panel to restore the previous app and installed project components together. This is available after the first successful full update. Releases and component backups are retained without automatic pruning; monitor SD-card space. The root updater uses an OS file lock, which releases automatically if its process exits; do not delete a live lock file. The old `pi/update.cjs` is retained for fresh-install preparation and release validation, not for routine installed-device updates.
 
 ## Local recovery without SSH
 

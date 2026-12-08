@@ -1,6 +1,6 @@
 # Dr. Donaldson's Duck Arcade
 
-A keyboard-controlled student arcade with pixel ducks, a game collection, individual game information screens, and offline playback of both Game Lab examples and Chase the Pizza.
+A student arcade with cabinet buttons and toggles, pixel ducks, individual game information screens, and nine offline Game Lab and MakeCode games. Keyboard controls remain available for setup and testing.
 
 ## Run the arcade
 
@@ -48,11 +48,15 @@ bash "/home/YOUR_USER/duck-arcade/scripts/launch-kiosk.sh" &
 
 Preserve existing entries. Configure desktop auto-login and disable screen blanking in Raspberry Pi settings for a dedicated cabinet. See [Raspberry Pi's official kiosk guide](https://www.raspberrypi.com/tutorials/how-to-use-a-raspberry-pi-in-kiosk-mode/) for labwc setup. Older desktop environments may use another autostart location.
 
+## Install project updates from the cabinet
+
+The maintenance **Pull & install updates** button downloads and installs app/game changes, control maps, input support, maintenance software and kiosk components. It shows progress and restarts the arcade automatically. Older cabinets need a [one-time updater installation](pi/UPDATES.md); subsequent project updates use the button. New dependencies and service migrations must be included in the versioned installation hook described there.
+
 ## Cabinet control maps
 
 [Learn the two toggles and 18 named buttons](pi/CONTROLS.md) once on the Pi. Physical wiring is saved outside Git. `button-maps.json` defines reusable control-to-key maps, and each `games.json` entry selects one with `buttonMap`.
 
-All current games use `ArrowsAndSpace`: both toggles send arrows plus W/A/S/D; all 18 buttons send Space. Menu navigation always uses this map. Add another named map for games with different actions, without rewiring or relearning the cabinet. Reserved physical Home/maintenance combinations apply in every map; keyboard Home, Ctrl+M, and the maintenance password remain available.
+All games except Smiley Clicker use `ArrowsAndSpace`: both toggles send arrows plus W/A/S/D; all 18 buttons send Space, with a centered left-mouse click supplied during gameplay. Skylin’s `SkylinAllButtons` map keeps ordinary button clicks and adds Up Arrow only while all 18 buttons are held together, awarding the game’s 10,000-point bonus. Its toggles are disabled to prevent bypassing that combination. Menu navigation always uses this map. Add another named map for games with different actions, without rewiring or relearning the cabinet. Reserved physical Home/maintenance combinations apply in every map; keyboard Home, Ctrl+M, and the maintenance password remain available.
 
 ## Add or edit games
 
@@ -81,9 +85,22 @@ The preparation script currently targets this example's folder. It decodes the P
 
 ## Verification and remaining work
 
-Automated Chrome tests use fresh profiles, disable service workers, and block external requests. They verify opening/menu/info navigation, launching all three games, Game Lab movement and jumping, MakeCode movement and Space/A input, cancelled exit holds, the three-second exit in every game, unloading, replay, and a narrow layout. Screenshots are saved under `test-results/`.
+Automated Chrome tests use fresh profiles, disable service workers, and block external requests. They verify opening/menu/info navigation, launching all nine games, Game Lab movement and jumping, MakeCode movement and Space/A input, cancelled exit holds, the three-second exit in every game, unloading, replay, and a narrow layout. Screenshots are saved under `test-results/`.
 
-All three games passed in Windows Chrome with zero external requests and no runtime or console errors. The Pi script passed a bash syntax check. Actual Pi 4 performance, audio, display setup, and physical controls remain to be tested. The keyboard or USB encoder must report four simultaneous arrows. A conventional single joystick cannot physically engage opposing directions; the return gesture needs suitable independent controls.
+Automated browser checks cover offline startup and gameplay. Actual Pi 4 performance, audio, display setup, and the two-board all-18-button combination must also be tested on the cabinet. Home uses the two side buttons held for three seconds.
 
 The Game Lab exports now use local jQuery and the kiosk's input bridge; their game code and assets are preserved.
 
+
+## Imported student games
+
+| Game | Coded by | Cabinet controls |
+| --- | --- | --- |
+| 67 Clicker | Wendell | Any button clicks |
+| Airplane Rescue | Liam | Any button or toggle up flaps |
+| Gorilla Clicker | Paul | Any button clicks |
+| One Bird Two Stones | Alina | Either toggle moves the bird |
+| Save Josiah | Heaven | Either toggle up sends Josiah upward |
+| Smiley Clicker | Skylin | Any button clicks; all 18 together award the bonus |
+
+The original ZIP exports remain in `Games/`. Their extracted folders use Windows-compatible names, local jQuery, the arcade input bridge, and hidden touch controls. During gameplay, the shared input bridge turns Space-mapped cabinet presses into both Space and a centered left-mouse click, so mouse-only games work without changing student code. Original mouse input is retained. The export runtime’s sound URL resolver tolerates its missing editor state for offline audio; an Alina asset directory with a trailing dot is normalized for Windows compatibility; student scoring rules are preserved. Selection-page descriptions and credits come from game code and the ZIP filenames.
