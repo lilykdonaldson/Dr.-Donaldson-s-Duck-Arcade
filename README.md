@@ -50,6 +50,8 @@ Preserve existing entries. Configure desktop auto-login and disable screen blank
 
 ## Install project updates from the cabinet
 
+Cabinet Wi-Fi is restricted to **Not an iPhone**, using the requested fixed credentials. It stays offline when that hotspot is unavailable. Maintenance can reconnect without typing a password; see [Wi-Fi policy](pi/WIFI.md).
+
 The maintenance **Pull & install updates** button downloads and installs app/game changes, control maps, input support, maintenance software and kiosk components. It shows progress and restarts the arcade automatically. Older cabinets need a [one-time updater installation](pi/UPDATES.md); subsequent project updates use the button. New dependencies and service migrations must be included in the versioned installation hook described there.
 
 ## Cabinet control maps

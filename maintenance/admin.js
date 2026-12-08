@@ -43,6 +43,11 @@
  async function logout(){try{if(token)await api('logout');}catch{}finally{locked();}}
  async function diagnostics(){
   const {data}=await api('status');
+  if(data.wifiRestriction){
+   $('ssid').value=data.wifiRestriction;$('ssid').readOnly=true;
+   $('wifi-password').hidden=true;document.querySelector('label[for="wifi-password"]').hidden=true;
+   $('wifi-policy-note').textContent=`Wi-Fi is restricted to ${data.wifiRestriction}. Its password is saved; no typing is needed.`;
+  }
   $('diagnostics').textContent=[`Device: ${data.hostname||'unknown'}   ·   Uptime: ${data.uptime||'unknown'}`,`Installed version: ${data.version||'unknown'}`,`Wi-Fi: ${data.wifiEnabled?'enabled':'disabled'}   ·   ${data.connection||'not connected'}`,`IP addresses: ${(data.addresses||[]).join(', ')||'none'}`,`GitHub DNS: ${data.dns?'OK':'unavailable'}   ·   GitHub HTTPS connection: ${data.internet?'reachable':'unavailable'}`,`Update: ${data.update?.message||'No update has run yet.'}`,data.update?.version?`Update version: ${data.update.version}`:''].filter(Boolean).join('\n');
  }
  async function task(button,fn){button.disabled=true;try{await fn();}catch(error){message(error.message,true);}finally{button.disabled=button.id==='update'&&updatePoll!==null;}}
@@ -53,7 +58,7 @@
  $('refresh').onclick=event=>task(event.target,diagnostics);
  $('scan').onclick=event=>task(event.target,async()=>{
   const {data}=await api('wifi/scan');$('networks').replaceChildren();
-  for(const network of data){const button=document.createElement('button');button.type='button';button.textContent=`${network.ssid} · ${network.signal}% · ${network.security}`;button.onclick=()=>{$('ssid').value=network.ssid;$('wifi-password').focus();};$('networks').append(button);}
+  for(const network of data){const button=document.createElement('button');button.type='button';button.textContent=`${network.ssid} · ${network.signal}% · ${network.security}`;button.onclick=()=>{$('ssid').value=network.ssid;if($('wifi-password').hidden)$('wifi-form').querySelector('button').focus();else $('wifi-password').focus();};$('networks').append(button);}
   message(data.length?'Select a network below.':'No networks found. Enable Wi-Fi, check antennas, and scan again.');
  });
  $('enable-wifi').onclick=event=>task(event.target,async()=>{await api('wifi/enable');message('Wi-Fi enabled. Scan again to find networks.');await diagnostics();});

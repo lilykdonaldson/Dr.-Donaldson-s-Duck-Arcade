@@ -43,7 +43,8 @@
     "theme": "sunset",
     "src": "Games/67 Clicker/index.html",
     "buttonMap": "ArrowsAndSpace",
-    "online": false
+    "online": false,
+    "art": "67"
   },
   {
     "id": "airplane-rescue",
@@ -107,6 +108,7 @@
     "theme": "pond",
     "src": "Games/Smiley Clicker/index.html",
     "buttonMap": "SkylinAllButtons",
-    "online": false
+    "online": false,
+    "art": "smiley"
   }
 ]

@@ -12,6 +12,13 @@ import uuid
 NM = 'org.freedesktop.NetworkManager'
 BASE = '/org/freedesktop/NetworkManager'
 
+def wifi_policy():
+    try:
+        with open('/etc/duck-arcade/wifi-policy.json') as file:
+            return json.load(file)
+    except FileNotFoundError:
+        return None
+
 def command(*args):
     return subprocess.run(args, check=True, capture_output=True, text=True, timeout=15).stdout.strip()
 
@@ -70,7 +77,8 @@ def status():
         seconds = int(float(f.read().split()[0]))
     return dict(hostname=socket.gethostname(), uptime=f'{seconds // 3600}h {(seconds // 60) % 60}m',
                 version=version, wifiEnabled=bool(props.Get(NM, 'WirelessEnabled')),
-                connection=', '.join(names), addresses=addresses, dns=dns, internet=internet, update=update)
+                connection=', '.join(names), addresses=addresses, dns=dns, internet=internet, update=update,
+                wifiRestriction=(wifi_policy() or {}).get('ssid'))
 
 def scan():
     dbus, bus, nm, props, device, wifi = wireless()
@@ -90,9 +98,16 @@ def scan():
         network = dict(ssid=ssid, signal=int(fields['Strength']), security=security)
         if ssid not in networks or network['signal'] > networks[ssid]['signal']:
             networks[ssid] = network
-    return sorted(networks.values(), key=lambda n: -n['signal'])
+    policy = wifi_policy()
+    return sorted((network for network in networks.values() if not policy or network['ssid'] == policy['ssid']), key=lambda n: -n['signal'])
 
 def connect(data):
+    policy = wifi_policy()
+    if policy:
+        if data.get('ssid') != policy['ssid']:
+            raise ValueError('This cabinet permits only Not an iPhone.')
+        command('/usr/bin/nmcli', '--wait', '10', 'connection', 'up', 'uuid', policy['uuid'])
+        return {'message': 'Connecting to Not an iPhone using the saved cabinet credentials.'}
     dbus, bus, nm, props, device, wifi = wireless()
     ssid, password = data.get('ssid'), data.get('password', '')
     if not isinstance(ssid, str) or not 1 <= len(ssid.encode('utf-8')) <= 32 or '\x00' in ssid:

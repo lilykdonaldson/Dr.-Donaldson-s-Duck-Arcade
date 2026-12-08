@@ -15,6 +15,7 @@ install -m 0644 "$SOURCE_DIR/pi/input_bridge.py" /usr/local/lib/duck-arcade/pi/i
 # Install the matching trusted API and validator on existing cabinets too.
 install -m 0644 "$SOURCE_DIR/control-maps.cjs" "$SOURCE_DIR/server.cjs" /usr/local/lib/duck-arcade/
 install -m 0644 "$SOURCE_DIR/pi/update.cjs" /usr/local/lib/duck-arcade/pi/update.cjs
+install -m 0755 "$SOURCE_DIR/pi/duck-arcade-control.py" /usr/local/libexec/duck-arcade-control
 install -m 0644 "$SOURCE_DIR/maintenance/"* /usr/local/lib/duck-arcade/maintenance/
 usermod -aG duckinput duckmaint
 if [[ ! -e /etc/duck-arcade/hardware-secret ]]; then
@@ -58,6 +59,8 @@ install -m 0755 "$SOURCE_DIR/pi/map-controls.sh" /usr/local/sbin/duck-arcade-map
 systemctl daemon-reload
 systemctl enable duck-arcade-input.service
 bash "$SOURCE_DIR/pi/install-updater.sh"
+# All downloads above finish before changing the active Wi-Fi connection.
+python3 "$SOURCE_DIR/pi/wifi-policy.py"
 if [[ "${ARCADE_UPDATE_MODE:-0}" != 1 && -f /etc/duck-arcade/controls.json ]]; then
   systemctl restart duck-arcade-input.service
 fi
