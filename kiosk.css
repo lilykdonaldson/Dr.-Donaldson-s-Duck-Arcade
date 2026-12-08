@@ -13,3 +13,4 @@ body.in-game .game-viewport--makecode{width:min(100vw,calc(100dvh * 4 / 3));aspe
 body.in-game .game-viewport iframe.makecode{top:0;height:100%}
 body.in-game #back{position:fixed;top:12px;left:12px;z-index:2;opacity:.35}
 body.in-game #back:hover,body.in-game #back:focus-visible{opacity:1}
+.card{scroll-margin-top:20px;scroll-margin-bottom:100px}
