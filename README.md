@@ -56,7 +56,7 @@ The maintenance **Pull & install updates** button downloads and installs app/gam
 
 [Learn the two toggles and 18 named buttons](pi/CONTROLS.md) once on the Pi. Physical wiring is saved outside Git. `button-maps.json` defines reusable control-to-key maps, and each `games.json` entry selects one with `buttonMap`.
 
-All games except Smiley Clicker use `ArrowsAndSpace`: both toggles send arrows plus W/A/S/D; all 18 buttons send Space, with a centered left-mouse click supplied during gameplay. Skylin’s `SkylinAllButtons` map keeps ordinary button clicks and adds Up Arrow only while all 18 buttons are held together, awarding the game’s 10,000-point bonus. Its toggles are disabled to prevent bypassing that combination. Menu navigation always uses this map. Add another named map for games with different actions, without rewiring or relearning the cabinet. Reserved physical Home/maintenance combinations apply in every map; keyboard Home, Ctrl+M, and the maintenance password remain available.
+Most games use `ArrowsAndSpace`: both toggles send arrows plus W/A/S/D; all 18 buttons send Space, with a centered left-mouse click supplied during gameplay. Skylin’s `SkylinAllButtons` map keeps ordinary button clicks and adds Up Arrow only while all 16 non-side buttons are held together, awarding the game’s 10,000-point bonus. Its toggles are disabled to prevent bypassing that combination. Menu navigation always uses this map. Add another named map for games with different actions, without rewiring or relearning the cabinet. Reserved physical Home/maintenance combinations apply in every map; keyboard Home, Ctrl+M, and the maintenance password remain available.
 
 ## Add or edit games
 
@@ -87,7 +87,7 @@ The preparation script currently targets this example's folder. It decodes the P
 
 Automated Chrome tests use fresh profiles, disable service workers, and block external requests. They verify opening/menu/info navigation, launching all nine games, Game Lab movement and jumping, MakeCode movement and Space/A input, cancelled exit holds, the three-second exit in every game, unloading, replay, and a narrow layout. Screenshots are saved under `test-results/`.
 
-Automated browser checks cover offline startup and gameplay. Actual Pi 4 performance, audio, display setup, and the two-board all-18-button combination must also be tested on the cabinet. Home uses the two side buttons held for three seconds.
+Automated browser checks cover offline startup and gameplay. Actual Pi 4 performance, audio, display setup, and the two-board 16-button bonus combination must also be tested on the cabinet. Home uses the two side buttons held for three seconds.
 
 The Game Lab exports now use local jQuery and the kiosk's input bridge; their game code and assets are preserved.
 
@@ -101,6 +101,8 @@ The Game Lab exports now use local jQuery and the kiosk's input bridge; their ga
 | Gorilla Clicker | Paul | Any button clicks |
 | One Bird Two Stones | Alina | Either toggle moves the bird |
 | Save Josiah | Heaven | Either toggle up sends Josiah upward |
-| Smiley Clicker | Skylin | Any button clicks; all 18 together award the bonus |
+| Smiley Clicker | Skylin | Any button clicks; all 16 non-side buttons together award the bonus |
 
 The original ZIP exports remain in `Games/`. Their extracted folders use Windows-compatible names, local jQuery, the arcade input bridge, and hidden touch controls. During gameplay, the shared input bridge turns Space-mapped cabinet presses into both Space and a centered left-mouse click, so mouse-only games work without changing student code. Original mouse input is retained. The export runtime’s sound URL resolver tolerates its missing editor state for offline audio; an Alina asset directory with a trailing dot is normalized for Windows compatibility; student scoring rules are preserved. Selection-page descriptions and credits come from game code and the ZIP filenames.
+
+Airplane Rescue selects `LiamTwelveButtons`, which keeps the normal controls and sends L+I+A+M+G only when RT1–3, BT1–3, RB1–3, and BB1–3 are all held together. This activates Liam’s existing 999-point cheat. Side, front and 0 buttons are not part of that combination.

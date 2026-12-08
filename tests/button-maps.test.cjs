@@ -5,8 +5,11 @@ test('ArrowsAndSpace covers every named input and normal games; Skylin uses the 
  const data=JSON.parse(await fs.readFile('button-maps.json')),games=JSON.parse(await fs.readFile('games.json'));
  validateMaps(data,games);assert.equal(controls.length,26);assert.equal(buttons.length,18);
  assert.deepEqual(Object.keys(data.maps.ArrowsAndSpace).sort(),[...controls].sort());
- for(const game of games)assert.equal(game.buttonMap,game.id==='smiley-clicker'?'SkylinAllButtons':'ArrowsAndSpace');
- const chord=data.chords.SkylinAllButtons[0];assert.deepEqual([...chord.controls].sort(),[...buttons].sort());assert.deepEqual(chord.keys,['UP']);
+ for(const game of games)assert.equal(game.buttonMap,({'smiley-clicker':'SkylinAllButtons','airplane-rescue':'LiamTwelveButtons'})[game.id]||'ArrowsAndSpace');
+ assert.deepEqual(data.maps.LiamTwelveButtons,data.maps.ArrowsAndSpace);
+ assert.deepEqual([...data.chords.LiamTwelveButtons[0].controls].sort(),['RT','BT','RB','BB'].flatMap(prefix=>[1,2,3].map(i=>prefix+i)).sort());
+ assert.deepEqual(data.chords.LiamTwelveButtons[0].keys,['L','I','A','M','G']);
+ const chord=data.chords.SkylinAllButtons[0];assert.deepEqual([...chord.controls].sort(),buttons.filter(name=>!['B-side','R-side'].includes(name)).sort());assert.equal(chord.controls.length,16);assert.deepEqual(chord.keys,['UP']);
  for(const toggle of ['B-toggle','R-toggle'])assert.deepEqual(data.maps.SkylinAllButtons[toggle+'.up'],[],'Toggle up cannot bypass the all-button bonus');
  for(const toggle of ['B-toggle','R-toggle'])for(const [direction,arrow,letter] of [['up','UP','W'],['down','DOWN','S'],['left','LEFT','A'],['right','RIGHT','D']])assert.deepEqual(data.maps.ArrowsAndSpace[`${toggle}.${direction}`],[arrow,letter]);
  for(const button of buttons)assert.deepEqual(data.maps.ArrowsAndSpace[button],['SPACE']);

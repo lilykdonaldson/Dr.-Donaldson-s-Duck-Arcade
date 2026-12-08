@@ -29,6 +29,10 @@ test('Six imported Game Lab games load offline, accept cabinet keys, and return 
     assert.ok(await game.evaluate(()=>p5Inst.allSprites[1].x)>before,'Toggle moves the bird');
    }else if(entry.id==='airplane-rescue'){
     await page.keyboard.down('Space');await page.waitForTimeout(80);await page.keyboard.up('Space');assert.ok(await game.evaluate(()=>p5Inst.allSprites[4].velocityY)<0,'Button flaps the plane');
+    await game.evaluate(()=>{window.drawnText=[];const original=window.text;window.text=(...args)=>{window.drawnText.push(args[0]);return original(...args);};});
+    for(const key of ['l','i','a','m','g'])await page.keyboard.down(key);
+    await game.waitForFunction(()=>window.drawnText.includes(999));
+    for(const key of ['l','i','a','m','g'])await page.keyboard.up(key);
    }else{
     await page.keyboard.down('ArrowUp');await page.waitForTimeout(80);await page.keyboard.up('ArrowUp');assert.ok(await game.evaluate(()=>p5Inst.allSprites[0].velocityY)<0,'Toggle sends Josiah upward');
    }

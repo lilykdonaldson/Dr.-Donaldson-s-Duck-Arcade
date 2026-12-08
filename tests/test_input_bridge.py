@@ -17,22 +17,52 @@ def bindings():
     ]
 
 class ControllerMappingTests(unittest.TestCase):
-    def test_skylin_bonus_needs_all_eighteen_buttons_across_both_boards(self):
+    def test_liam_cheat_needs_exactly_twelve_top_bottom_buttons(self):
+        import json
+        data=json.loads((pathlib.Path(__file__).parents[1]/'button-maps.json').read_text())
+        profile=data['maps']['LiamTwelveButtons'];chords=data['chords']['LiamTwelveButtons']
+        self.assertEqual(profile,bridge.default_profile())
+        expected={f'{prefix}{i}' for prefix in ['RT','BT','RB','BB'] for i in [1,2,3]}
+        self.assertEqual(set(chords[0]['controls']),expected)
+        mappers=[bridge.Mapper([{'type':'button','code':i,'control':name} for i,name in enumerate(names)],profile)
+                 for names in [bridge.BUTTONS[:9],bridge.BUTTONS[9:]]]
+        for mapper in mappers:
+            for i,binding in enumerate(mapper.bindings):
+                if binding['control'] in expected:mapper.feed(1,i,1)
+        shortcut=bridge.CabinetShortcuts();cheat={bridge.KEYS[key] for key in ['L','I','A','M','G']}
+        output=shortcut.keys(mappers,4,chords)
+        self.assertTrue(cheat <= output);self.assertIn(57,output);self.assertNotIn(102,output)
+        for mapper in mappers:
+            for i,binding in enumerate(mapper.bindings):
+                if binding['control'] in expected:
+                    mapper.feed(1,i,0)
+                    self.assertTrue(cheat.isdisjoint(shortcut.keys(mappers,5,chords)))
+                    mapper.feed(1,i,1)
+        self.assertTrue(cheat.isdisjoint(shortcut.keys(mappers,5,[])))
+
+    def test_skylin_bonus_needs_sixteen_non_side_buttons_without_triggering_home(self):
         import json
         data=json.loads((pathlib.Path(__file__).parents[1]/'button-maps.json').read_text())
         profile=data['maps']['SkylinAllButtons'];chords=data['chords']['SkylinAllButtons']
+        self.assertEqual(len(chords[0]['controls']),16)
         blue=bridge.Mapper([{'type':'button','code':i,'control':name} for i,name in enumerate(bridge.BUTTONS[:9])],profile)
         red=bridge.Mapper([{'type':'button','code':i,'control':name} for i,name in enumerate(bridge.BUTTONS[9:])],profile)
         shortcut=bridge.CabinetShortcuts()
         for mapper in [blue,red]:
-            for code in range(9):mapper.feed(1,code,1)
-        self.assertIn(103,shortcut.keys([blue,red],0,chords))
+            for code in range(1,9):mapper.feed(1,code,1)
+        for now in [0,4,10]:
+            output=shortcut.keys([blue,red],now,chords)
+            self.assertIn(103,output)
+            self.assertNotIn(102,output,'The bonus must never start the Home hold')
         for mapper in [blue,red]:
-            for code in range(9):
+            for code in range(1,9):
                 mapper.feed(1,code,0)
-                self.assertNotIn(103,shortcut.keys([blue,red],0,chords),'Every button must be held')
+                self.assertNotIn(103,shortcut.keys([blue,red],10,chords),'Every non-side button must be held')
                 mapper.feed(1,code,1)
-        self.assertNotIn(103,shortcut.keys([blue,red],0,[]),'The bonus does not affect other game maps')
+        self.assertNotIn(103,shortcut.keys([blue,red],10,[]),'Other maps have no bonus')
+        blue.feed(1,0,1);red.feed(1,0,1)
+        self.assertIn(102,shortcut.keys([blue,red],11,chords),'Side buttons still provide Home when deliberately held')
+
     def named_mappers(self):
         return [bridge.Mapper([{'type':'button','code':index,'control':name} for index,name in enumerate(names)])
                 for names in [['B-side','B-toggle.up','B0','B-toggle.left','B-front'],

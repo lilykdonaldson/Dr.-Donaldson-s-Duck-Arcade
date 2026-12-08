@@ -54,8 +54,9 @@
     "platform": "Game Lab",
     "theme": "meadow",
     "src": "Games/Airplane Rescue/index.html",
-    "buttonMap": "ArrowsAndSpace",
-    "online": false
+    "buttonMap": "LiamTwelveButtons",
+    "online": false,
+    "art": "plane"
   },
   {
     "id": "gorilla-clicker",
@@ -67,7 +68,8 @@
     "theme": "pond",
     "src": "Games/Gorilla Clicker/index.html",
     "buttonMap": "ArrowsAndSpace",
-    "online": false
+    "online": false,
+    "art": "gorilla"
   },
   {
     "id": "one-bird-two-stones",
@@ -79,7 +81,8 @@
     "theme": "meadow",
     "src": "Games/One Bird Two Stones/index.html",
     "buttonMap": "ArrowsAndSpace",
-    "online": false
+    "online": false,
+    "art": "parrot"
   },
   {
     "id": "save-josiah",
@@ -91,14 +94,15 @@
     "theme": "sunset",
     "src": "Games/Save Josiah/index.html",
     "buttonMap": "ArrowsAndSpace",
-    "online": false
+    "online": false,
+    "art": "rock"
   },
   {
     "id": "smiley-clicker",
     "name": "Smiley Clicker",
     "author": "Skylin",
     "description": "Build your score to unlock new faces and effects. Reach more than 100,000 points to win.",
-    "controls": "Press buttons to click; press all 18 together for a 10,000-point bonus · Hold both side buttons for 3 seconds to return home",
+    "controls": "Press buttons to click; press all 16 non-side buttons together for a 10,000-point bonus · Hold both side buttons for 3 seconds to return home",
     "platform": "Game Lab",
     "theme": "pond",
     "src": "Games/Smiley Clicker/index.html",

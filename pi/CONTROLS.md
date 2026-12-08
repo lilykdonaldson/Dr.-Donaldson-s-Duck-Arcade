@@ -32,7 +32,7 @@ Type `exit` to return to the arcade. Mapping starts automatically after reboot a
 
 ## ArrowsAndSpace
 
-The original examples and five imported games select `"buttonMap": "ArrowsAndSpace"` in `games.json`.
+The original examples and four imported games select `"buttonMap": "ArrowsAndSpace"` in `games.json`.
 
 | Physical input | Keys sent together |
 | --- | --- |
@@ -98,8 +98,10 @@ Automated tests cover maps, shared keys, shortcut timing/order/cancellation, pro
 
 ## Multi-button game combinations
 
-Smiley Clicker selects `SkylinAllButtons`: every button retains Space for ordinary clicks, the toggles have no normal game output, and an additional chord sends Up Arrow only while all 18 physical buttons are held. Up awards 10,000 points in Skylin’s game. Release at least one button and press it again while the others remain held to earn another bonus. Both side buttons held for three seconds still return home, so keep bonus presses shorter than three seconds.
+Smiley Clicker selects `SkylinAllButtons`: every button retains Space for ordinary clicks, the toggles have no normal game output, and an additional chord sends Up Arrow only while all 16 non-side buttons are held. Up awards 10,000 points in Skylin’s game. Release at least one button and press it again while the others remain held to earn another bonus. B-side and R-side are excluded from the bonus. Holding the 16 bonus buttons does not trigger Home; holding both side buttons for three seconds still returns home.
 
 `button-maps.json` has an optional top-level `chords` object keyed by map name. Each entry is a list of `{ "controls": ["BT1", "RT1"], "keys": ["UP"] }` objects. Every listed physical control must be held; the output releases when any is released. Chord keys are additional to ordinary mappings. Chords operate across both boards and are selected automatically with their game. The physical wiring file does not change.
 
 The gameplay bridge supplies the mouse click alongside Space for mouse-based Game Lab exports. A press generates mouse-down, and release generates mouse-up/click; holding does not repeatedly click. The menu has no game canvas, so a cabinet press still selects once. Centered clicks cover the clicker games; games requiring a movable pointer need a separate control design.
+
+Airplane Rescue uses `LiamTwelveButtons`: all normal inputs are preserved, with an additional 12-button chord (RT1–3, BT1–3, RB1–3, BB1–3) sending L+I+A+M+G. The game’s existing cheat sets its score to 999. Side, front and 0 buttons are excluded; the side-button Home shortcut remains separate.

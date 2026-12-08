@@ -152,13 +152,100 @@
       "R0": [
         "SPACE"
       ]
+    },
+    "LiamTwelveButtons": {
+      "B-toggle.up": [
+        "UP",
+        "W"
+      ],
+      "B-toggle.down": [
+        "DOWN",
+        "S"
+      ],
+      "B-toggle.left": [
+        "LEFT",
+        "A"
+      ],
+      "B-toggle.right": [
+        "RIGHT",
+        "D"
+      ],
+      "R-toggle.up": [
+        "UP",
+        "W"
+      ],
+      "R-toggle.down": [
+        "DOWN",
+        "S"
+      ],
+      "R-toggle.left": [
+        "LEFT",
+        "A"
+      ],
+      "R-toggle.right": [
+        "RIGHT",
+        "D"
+      ],
+      "B-side": [
+        "SPACE"
+      ],
+      "B-front": [
+        "SPACE"
+      ],
+      "BT1": [
+        "SPACE"
+      ],
+      "BT2": [
+        "SPACE"
+      ],
+      "BT3": [
+        "SPACE"
+      ],
+      "BB1": [
+        "SPACE"
+      ],
+      "BB2": [
+        "SPACE"
+      ],
+      "BB3": [
+        "SPACE"
+      ],
+      "B0": [
+        "SPACE"
+      ],
+      "R-side": [
+        "SPACE"
+      ],
+      "R-front": [
+        "SPACE"
+      ],
+      "RT1": [
+        "SPACE"
+      ],
+      "RT2": [
+        "SPACE"
+      ],
+      "RT3": [
+        "SPACE"
+      ],
+      "RB1": [
+        "SPACE"
+      ],
+      "RB2": [
+        "SPACE"
+      ],
+      "RB3": [
+        "SPACE"
+      ],
+      "R0": [
+        "SPACE"
+      ]
     }
   },
   "chords": {
     "SkylinAllButtons": [
       {
         "controls": [
-          "B-side",
           "B-front",
           "BT1",
           "BT2",
@@ -167,7 +254,6 @@
           "BB2",
           "BB3",
           "B0",
-          "R-side",
           "R-front",
           "RT1",
           "RT2",
@@ -179,6 +265,31 @@
         ],
         "keys": [
           "UP"
+        ]
+      }
+    ],
+    "LiamTwelveButtons": [
+      {
+        "controls": [
+          "RT1",
+          "RT2",
+          "RT3",
+          "BT1",
+          "BT2",
+          "BT3",
+          "RB1",
+          "RB2",
+          "RB3",
+          "BB1",
+          "BB2",
+          "BB3"
+        ],
+        "keys": [
+          "L",
+          "I",
+          "A",
+          "M",
+          "G"
         ]
       }
     ]

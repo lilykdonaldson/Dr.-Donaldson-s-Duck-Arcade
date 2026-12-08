@@ -19,7 +19,10 @@
   const colors={y:'#ffd34e',w:'#fff2bb',k:'#182b2c',o:'#ed8845'};
   return `<svg class="duck ${extra}" viewBox="0 0 20 15" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" shape-rendering="crispEdges">${pixelDuck.flatMap((row,y)=>[...row].map((c,x)=>colors[c]?`<path fill="${colors[c]}" d="M${x} ${y}h1v1h-1z"/>`:'')).join('')}</svg>`;
  }
- function art(game){return `<div class="art ${escape(game.theme)}" aria-hidden="true">${game.platform==='MakeCode'?'<img class="pizza-art" src="assets/pizza.svg" alt="">':duck()}</div>`;}
+ function art(game){
+  const custom=['gorilla','plane','rock','parrot'].includes(game.art)?`<img class="game-art" src="assets/${game.art}.svg" alt="">`:null;
+  return `<div class="art ${escape(game.theme)}" aria-hidden="true">${custom||(game.platform==='MakeCode'?'<img class="pizza-art" src="assets/pizza.svg" alt="">':duck())}</div>`;
+ }
  function resetHold(){arrows.clear();homePressed=false;holdStart=null;clearInterval(holdTimer);holdTimer=null;progress.hidden=true;progress.querySelector('progress').value=0;}
  function cleanup(){launchId++;resetHold();resizeObserver?.disconnect();resizeObserver=null;if(frame){frame.remove();frame=null;}document.body.classList.remove('in-game');}
  function selectButton(){
