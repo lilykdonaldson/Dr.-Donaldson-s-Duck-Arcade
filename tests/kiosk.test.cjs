@@ -13,7 +13,7 @@ test('Full kiosk navigates and plays all three games without external requests',
   await context.route('**/*',route=>{if(new URL(route.request().url()).hostname!=='127.0.0.1'){external.push(route.request().url());return route.abort();}return route.continue();});
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')consoleErrors.push(m.text());});
   await page.goto(`http://127.0.0.1:${server.address().port}/`);
-  await page.getByRole('button',{name:/PRESS SPACE/}).waitFor();await page.evaluate(()=>document.fonts.ready);
+  await page.getByRole('button',{name:/PRESS ANY BUTTON/}).waitFor();await page.evaluate(()=>document.fonts.ready);
   await fs.mkdir('test-results',{recursive:true});await page.screenshot({path:'test-results/kiosk-opening.png'});
   await page.keyboard.press('Space');await page.locator('.card').first().waitFor();
   assert.equal(await page.locator('.card').count(),3);

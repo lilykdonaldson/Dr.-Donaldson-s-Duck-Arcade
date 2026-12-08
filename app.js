@@ -31,13 +31,13 @@
  function opening(){
   menuButtonMap();
   cleanup();screen='opening';
-  app.innerHTML=`<section class="splash"><p class="eyebrow">WELCOME TO THE POND · PLAYER ONE</p><h1>Dr. Donaldson's<span>Duck Arcade</span></h1><p class="tagline">coded by students</p><div class="scene" aria-hidden="true"><span class="spark">✦</span><span class="spark two">+</span>${duck('small')}${duck()}${duck('small last')}</div><button class="primary" data-choice id="enter">▶ PRESS SPACE TO START</button><p class="micro">SMALL GAMES. BIG IDEAS.<br>ONE VERY HAPPY POND</p></section>`;
+  app.innerHTML=`<section class="splash"><p class="eyebrow">WELCOME TO THE POND · PLAYER ONE</p><h1>Dr. Donaldson's<span>Duck Arcade</span></h1><p class="tagline">coded by students</p><div class="scene" aria-hidden="true"><span class="spark">✦</span><span class="spark two">+</span>${duck('small')}${duck()}${duck('small last')}</div><button class="primary" data-choice id="enter">▶ PRESS ANY BUTTON TO START</button><p class="micro">SMALL GAMES. BIG IDEAS.<br>ONE VERY HAPPY POND</p></section>`;
   document.getElementById('enter').onclick=catalog;selectButton();
  }
  function catalog(){
   menuButtonMap();
   cleanup();screen='catalog';
-  app.innerHTML=`<section><div class="catalog-heading"><div><p class="eyebrow">THE STUDENT COLLECTION</p><h1>Pick your next adventure.</h1></div><span class="count">${String(games.length).padStart(2,'0')} GAMES / FREE PLAY</span></div><div class="cards" role="group" aria-label="Choose a game">${games.map((game,i)=>`<button class="card" data-choice data-game="${i}" aria-label="${escape(game.name)}, coded by ${escape(game.author)}">${art(game)}<div class="card-body"><span class="platform">${escape(game.platform)} · ${String(i+1).padStart(2,'0')}</span><h2>${escape(game.name)}</h2><span class="byline">CODED BY<br>${escape(game.author)}</span></div></button>`).join('')}</div><p class="catalog-note">← → CHOOSE YOUR GAME &nbsp; / &nbsp; SPACE TO TAKE A CLOSER LOOK</p></section>`;
+  app.innerHTML=`<section><div class="catalog-heading"><div><p class="eyebrow">THE STUDENT COLLECTION</p><h1>Pick your next adventure.</h1></div><span class="count">${String(games.length).padStart(2,'0')} GAMES / FREE PLAY</span></div><div class="cards" role="group" aria-label="Choose a game">${games.map((game,i)=>`<button class="card" data-choice data-game="${i}" aria-label="${escape(game.name)}, coded by ${escape(game.author)}">${art(game)}<div class="card-body"><span class="platform">${escape(game.platform)} · ${String(i+1).padStart(2,'0')}</span><h2>${escape(game.name)}</h2><span class="byline">CODED BY<br>${escape(game.author)}</span></div></button>`).join('')}</div><p class="catalog-note">USE EITHER TOGGLE TO CHOOSE &nbsp; / &nbsp; PRESS ANY BUTTON TO SELECT</p></section>`;
   app.querySelectorAll('[data-game]').forEach(button=>button.onclick=()=>{selected=Number(button.dataset.game);details();});selectButton();
  }
  function details(){

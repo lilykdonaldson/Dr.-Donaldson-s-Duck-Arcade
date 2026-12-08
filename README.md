@@ -56,7 +56,7 @@ All current games use `ArrowsAndSpace`: both toggles send arrows plus W/A/S/D; a
 
 ## Add or edit games
 
-Edit `games.json` to change names, descriptions, author credits, controls, and local paths. Chase the Pizza's author is still marked for confirmation. Each entry populates its card and information screen.
+Edit `games.json` to change names, descriptions, author credits, controls, and local paths. Chase the Pizza is coded by Abby. Each entry populates its card and information screen.
 
 For another Game Lab export, preserve its folder structure, use local jQuery, and include `arcade-input.js` with the correct relative path. This bridge forwards arrow events while the game has focus. The included exports hide mobile controls and align their canvases to the square frame.
 
@@ -64,7 +64,7 @@ MakeCode entries point to the local player index.html. The kiosk loads `built.js
 
 ## Offline package
 
-`Games/Chase the Pizza/` contains the original PNG and decoded project under `source/`, the compiled simulator program in `built.json`, and downloaded Microsoft simulator assets under `runtime/`. The runtime manifest records download URLs and SHA-256 checksums; Microsoft license notices are included. The project lists the `kiki-lee/chase-the-pizza` asset-pack dependency, which MakeCode resolves during preparation. Student author credit still needs confirmation.
+`Games/Chase the Pizza/` contains the original PNG and decoded project under `source/`, the compiled simulator program in `built.json`, and downloaded Microsoft simulator assets under `runtime/`. The runtime manifest records download URLs and SHA-256 checksums; Microsoft license notices are included. The project lists the `kiki-lee/chase-the-pizza` asset-pack dependency, which MakeCode resolves during preparation. Chase the Pizza is credited to Abby.
 
 The game runs entirely from these files. It does not rely on browser caches, the shared-project website, or an installed MakeCode editor. The local-server policy blocks external connections. The pizza menu artwork comes from the supplied sprite; ducks are custom SVG pixel art. The pixel font's OFL license is included under `assets/`.
 

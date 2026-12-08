@@ -51,7 +51,7 @@ test('Production game origin is isolated and private repository files are not se
   for(const file of ['/.git/config','/maintenance/server.cjs','/pi/install.sh','/scripts/set-admin-password.cjs','/.local-admin.json','/package.json'])assert.equal((await fetch(url+file)).status,404,file);
   assert.equal((await fetch(gameOrigin+'/index.html')).status,404);
   browser=await chromium.launch({...(process.env.ARCADE_BROWSER_CHANNEL?{channel:process.env.ARCADE_BROWSER_CHANNEL}:{}),headless:true});
-  const page=await browser.newPage();await page.goto(url);await page.getByRole('button',{name:/PRESS SPACE/}).waitFor();
+  const page=await browser.newPage();await page.goto(url);await page.getByRole('button',{name:/PRESS ANY BUTTON/}).waitFor();
   await page.keyboard.press('Space');await page.keyboard.press('Space');await page.locator('#play').waitFor();await page.keyboard.press('Space');
   const game=page.frameLocator('iframe');await game.locator('canvas').waitFor({state:'visible'});
   const frame=page.frames().find(f=>f.url().startsWith(gameOrigin));
@@ -66,7 +66,7 @@ test('Production game origin is isolated and private repository files are not se
   for(const shortcut of ['Control+m','Control+Alt+m','F10']){
    await page.keyboard.press(shortcut);await page.getByRole('heading',{name:'Maintenance login'}).waitFor();
    if(shortcut!=='F10'){
-    await page.goto(url);await page.getByRole('button',{name:/PRESS SPACE/}).waitFor();
+    await page.goto(url);await page.getByRole('button',{name:/PRESS ANY BUTTON/}).waitFor();
     await page.keyboard.press('Space');await page.keyboard.press('Space');await page.locator('#play').waitFor();await page.keyboard.press('Space');
     await game.locator('canvas').waitFor({state:'visible'});await game.locator('canvas').focus();
    }

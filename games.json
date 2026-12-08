@@ -2,10 +2,10 @@
   {
     "id": "duck-collector",
     "name": "Dr. D's X-Y Example Game",
-    "description": "Use the arrow keys to navigate Dr. D around to collect the ducks and avoid her mortal enemy, Pluto. Collect all the ducks to make Dr. D happy and win the game. Touch too many Plutos, and you lose.",
+    "description": "Use either toggle to move Dr. D around to collect the ducks and avoid her mortal enemy, Pluto. Collect all the ducks to make Dr. D happy and win the game. Touch too many Plutos, and you lose.",
     "author": "Dr. Donaldson",
     "platform": "Game Lab",
-    "controls": "Arrow keys to move",
+    "controls": "Use either toggle to move · Hold both side buttons for 3 seconds to return home",
     "theme": "pond",
     "src": "Games/Dr. D X-Y Example/My Project/index.html",
     "buttonMap": "ArrowsAndSpace"
@@ -13,10 +13,10 @@
   {
     "id": "duck-jump",
     "name": "Dr. D's Jumping Example Game",
-    "description": "Use the space key to make Dr. D jump and collect the ducks and avoid her mortal enemy, Pluto. Collect all the ducks to make Dr. D happy and win the game. Touch too many Plutos, and you lose.",
+    "description": "Press any button to make Dr. D jump and collect the ducks and avoid her mortal enemy, Pluto. Collect all the ducks to make Dr. D happy and win the game. Touch too many Plutos, and you lose.",
     "author": "Dr. Donaldson",
     "platform": "Game Lab",
-    "controls": "Space to jump",
+    "controls": "Press any button to jump · Hold both side buttons for 3 seconds to return home",
     "theme": "sunset",
     "src": "Games/Dr. D Jumping Example/Remix_ My Project/index.html",
     "buttonMap": "ArrowsAndSpace"
@@ -24,10 +24,10 @@
   {
     "id": "makecode-example",
     "name": "Chase the Pizza",
-    "description": "Move the pizza with the arrow keys to meet the yellow face and earn points. The face moves to a new position after each catch. Prepared from the original MakeCode project for offline play.",
-    "author": "Author to be confirmed",
+    "description": "Move the pizza with either toggle to meet the yellow face and earn points. The face moves to a new position after each catch.",
+    "author": "Abby",
     "platform": "MakeCode",
-    "controls": "Arrows to move · Space / Z for A · X for B",
+    "controls": "Use either toggle to move the pizza · Hold both side buttons for 3 seconds to return home",
     "theme": "meadow",
     "online": false,
     "src": "Games/Chase the Pizza/index.html",
